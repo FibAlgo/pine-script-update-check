@@ -71,6 +71,16 @@ For your release notes:
 
 它不是编译器，认不出所有编译警告。如果工具提示需要，请填上编辑器里带橙色下划线的行号：`--old-warnings 26 --new-warnings 27`，没有就写 `none`。在 CI 或 shell 脚本里使用时，可以读取退出码（0 保留，1 重置，3 不确定），或加 `--json`。
 
+## 在 Claude Code 或 Codex 中使用
+
+“在颜色输入项前加个复选框，用户隐藏的线会重新显示吗？”这个[技能](skills/pine-script-update-check/SKILL.md)会在本地对比新旧两版脚本，查阅实测记录，区分创建提醒时看到的重绘警告和刷新后实际发生的变化。
+
+在项目目录中运行 `npx skills add FibAlgo/pine-script-update-check --skill pine-script-update-check`，选择 Claude Code 或 Codex。也可以把整个 [pine-script-update-check 文件夹](skills/pine-script-update-check)复制到项目的 `.claude/skills/`（Claude Code）或 `.agents/skills/`（Codex）下。
+
+新开一个会话，试着问：**“请用 pine-script-update-check 对比 old.pine 和 new.pine。哪些设置会重置？已有的提醒会受影响吗？刷新后哪些值可能会变？”**
+
+检查脚本需要 Python 3.9 或更高版本，本身不会联网。AI 助手如何处理代码仍取决于它的数据设置。实测记录随技能一起安装，更新技能即可获取新记录。
+
 ## 1. 多一行注释，所有人的颜色都可能重置
 
 Pine 编辑器在某处画了橙色下划线时，这处下划线的位置很重要。它出现、消失，或移到别的行、别的列，“样式”都会重置。我们在官方文档里没有找到相关说明。

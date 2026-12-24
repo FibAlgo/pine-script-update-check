@@ -71,6 +71,16 @@ With the same input [at the end of the inputs](examples/new-input-last.pine), th
 
 The tool is not a compiler and doesn't find every compiler warning. When it asks, give it the lines that the editor underlines: `--old-warnings 26 --new-warnings 27`, or `none`. In CI or a shell script, use the exit code (0 kept, 1 reset, 3 unsure) or `--json`.
 
+## Ask Claude Code or Codex
+
+“Will users lose their hidden plots if I put a checkbox above a color input?” The [skill](skills/pine-script-update-check/SKILL.md) compares two local files and checks the relevant measurements. It separates an alert warning from a change you can actually see after a reload.
+
+From your project, run `npx skills add FibAlgo/pine-script-update-check --skill pine-script-update-check` and select Claude Code or Codex. Or copy the **whole** [pine-script-update-check folder](skills/pine-script-update-check) into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex) in the project.
+
+Start a new session and ask: **“Use pine-script-update-check on old.pine and new.pine. What resets, what happens to existing alerts, and what might change on reload?”**
+
+The checker needs Python 3.9+ and sends nothing over the network. Your AI assistant's own data settings still apply. The measurements come with the skill; update it to get newer results.
+
 ## 1. A comment line can reset everyone's colors
 
 When the Pine Editor underlines something in orange, the place of that underline matters. If it appears, disappears or moves to another line or column, Style is reset. We found nothing about this in the documentation.

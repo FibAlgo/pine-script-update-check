@@ -11,6 +11,7 @@ import os
 import re
 import tempfile
 import unittest
+from pathlib import Path
 
 from pine_update_check import compare, main
 
@@ -357,6 +358,16 @@ class Rules(unittest.TestCase):
                 compare(old, new)
         with self.assertRaises(ValueError):
             compare(BASE, BASE, old_warnings=[999])
+
+    def test_skill_matches_repo(self):
+        # Installers copy only the skill directory. Keep the offline files in sync.
+        root = Path(__file__).resolve().parent
+        skill = root / 'skills' / 'pine-script-update-check'
+        for name, folder in [('pine_update_check.py', 'scripts'), ('MEASUREMENTS.md', 'references'), ('LICENSE', '')]:
+            self.assertEqual((root / name).read_bytes(), (skill / folder / name).read_bytes(), name)
+        readme = (root / 'README.md').read_text(encoding='utf-8')
+        section = readme[readme.index('### 5. '):readme.index('### 6. ')].strip()
+        self.assertIn(section, (skill / 'references' / 'README.md').read_text(encoding='utf-8'))
 
     def test_command_line(self):
         with tempfile.TemporaryDirectory() as folder:
