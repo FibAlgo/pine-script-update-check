@@ -182,6 +182,29 @@ December 23, 20:22 to 20:41, BTC, 1h, web, Premium account. 18 small scripts, no
 
 **Not tested:** `request.security()` on the chart's own timeframe, `request.security_lower_tf()`, the phone app, the free plan.
 
+## Live and after a reload
+
+December 24, 2026, BINANCE:BTCUSDT, web, Premium account. The script wrote its values with `log.info()` when `barstate.isconfirmed` was true: first live, then again after the page was reloaded and the script was added a second time. The numbers are candles.
+
+| | 1-minute chart, 5-minute data | 10-second chart, 1-minute data |
+|---|---:|---:|
+| Time (UTC) | 05:00 to 05:29 | 05:05:00 to 05:14:50 |
+| Candles compared | 30 | 60 |
+| Another open, high, low, close, volume or `bar_index` | 0 | 0 |
+| Another value: `request.security()`, `close` | 24 | 47 |
+| The same, only candles that also close the higher candle | 0 of 6 | 0 of 10 |
+| Another value: `close[1]` with `lookahead_on` | 0 | 0 |
+| `close` crosses above EMA 3 at the close, live and after | 5 and 5 | 7 and 7 |
+| The same cross at any moment, `varip`, live and after | 6 and 5 | 9 and 7 |
+| Ever green, `varip`, live and after | 25 and 21 | 39 and 22 |
+| Calculations per live candle | 126 to 272 | 9 to 53 |
+| Closing calculation ran twice | 27 | 56 |
+| Live `close` of the higher timeframe is not the close of the chart's candle | 2 | 13 |
+
+The closing calculation ran once on seven candles, and all seven also closed the higher candle. A second script without `request.security()`, on the 10-second chart from 05:06:10 to 05:13:00 UTC, ran once at the close on 42 of 42 candles.
+
+**Not tested:** alerts, other symbols, `request.security()` on the chart's own timeframe, `request.security_lower_tf()`, strategies.
+
 ## Smaller results
 
 December 22, OANDA:XAUUSD, 1h, outputs of test scripts.

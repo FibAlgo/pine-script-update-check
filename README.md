@@ -6,6 +6,8 @@ You add one line to a published indicator. A user installs the update, and the c
 
 Here is which changes do that and which don't, from about 150 updates of small test scripts on TradingView on December 22 and 23, 2026. A Python file checks your own update against the results.
 
+Also here: [which lines cause the “can get repainted” caution](#5-which-lines-cause-the-can-get-repainted-caution) and [which values change after a reload](#6-live-and-after-a-reload-which-values-change).
+
 <img src='images/reset.svg' width='880' alt='A user chose colors, widths and a hidden plot. One comment line above a compiler warning puts all of them back to default.'>
 
 TradingView's blog says “Update on chart” works by [“retaining values in the script's ‘Settings’ tabs”](https://www.tradingview.com/blog/en/pine-script-editor-updates-38650). The Inputs tab comes close: an input goes back to its default when you change its title, group, type or default. The Style tab is all or nothing. **One change marked “Reset” puts every choice in Style back to default, also for plots you didn't touch, and the Visibility tab with it.**
@@ -106,7 +108,7 @@ The value of an input is a separate matter. It stays as long as title, group, ty
 
 ## Not about settings
 
-Three more things from the same two days.
+Four more things, measured from December 22 to 24.
 
 ### 3. `calc_bars_count` in `indicator()` also shortens your requests
 
@@ -166,6 +168,33 @@ When a user creates an alert on your script, TradingView may show an orange caut
 - Use that for drawing only. If the condition of your alert can still change later, the caution is right.
 
 <sub>Measured December 23, 2026, BTC, 1h, seen in the alert window on the web. No alert was created.</sub>
+
+### 6. Live and after a reload: which values change
+
+A small script wrote its values to Pine Logs each time a live candle closed. Then we reloaded the page, added the script again and compared the same candles: 30 on a 1-minute chart with 5-minute data, 60 on a 10-second chart with 1-minute data.
+
+| In the script | Live, as the candle closes | After a reload | Candles with another value |
+|---|---|---|---:|
+| `request.security()` for the `close` of a higher timeframe | The price at that moment | The last closed higher candle | **71 of 90** |
+| The same with `close[1]` and `lookahead_on` | The last closed higher candle | The same | 0 |
+| `ta.crossover(close, ta.ema(close, 3))`, read at the close | 12 crosses | The same 12 | 0 |
+| The same cross at any moment of the candle, kept in `varip` | 15 crosses | 12, three were gone by the close | **3** |
+| “Was this candle ever green?”, kept in `varip` | 64 candles | 43, only those that closed green | **21** |
+| A `varip` counter of calculations | 9 to 272 | 1 | **90** |
+| `timenow - time_close` | 0 to 5 seconds | The age of the candle | **90** |
+| Open, high, low, close, volume, `bar_index` | | The same | 0 |
+
+TradingView's manual [explains why](https://www.tradingview.com/pine-script-docs/concepts/repainting/), and its advice held on all 90 candles: `close[1]` with `lookahead_on` for a higher timeframe, `barstate.isconfirmed` for the chart's own.
+
+Three things we did not find in its pages on repainting and the execution model:
+
+- **With `request.security()` in the script, the closing calculation usually runs twice,** here on 83 of 90 candles. The values are the same, but a `varip` counter counts both and `log.info()` writes two lines. A script without a request ran once at the close on all 42 candles we watched.
+- **Live, a higher timeframe is not always in step with the chart.** On 15 of 90 candles its `close` was not the close of the chart's candle. 12 times it was already the first price of the next candle, twice it was about 5 USDT (0.01%) behind, once it was one tick off. On the 16 candles that also closed the higher candle, it was right.
+- **Opening Pine Logs restarts the script,** and so does closing it. Live candles become history, so open it before you start to watch.
+
+To repeat it, use [`examples/live-and-reload.pine`](examples/live-and-reload.pine).
+
+<sub>Measured December 24, 2026, BINANCE:BTCUSDT, web chart, Premium account, read in Pine Logs. One market, one morning. A data provider can also correct a candle later. We did not test alerts. TradingView can change this at any time. [Both charts](MEASUREMENTS.md#live-and-after-a-reload)</sub>
 
 ### Smaller ones
 

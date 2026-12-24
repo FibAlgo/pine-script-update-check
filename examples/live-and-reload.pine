@@ -1,0 +1,52 @@
+//@version=6
+// Does a script show the same values live and after a reload? Every closed candle writes its values to Pine Logs.
+// 1. Add this to a chart and open Pine Logs right away: opening it restarts the script.
+// 2. Let some candles close and copy the LIVE lines. Leave out the first one, it is not a full candle.
+// 3. Reload the page, add the script again and compare the HIST lines of the same candles.
+indicator("Live and after a reload", overlay = true)
+
+// 5-minute data. On a chart in seconds: 1-minute data.
+string tf = timeframe.isseconds ? "1" : "5"
+float forming = request.security(syminfo.tickerid, tf, close)
+float closed = request.security(syminfo.tickerid, tf, close[1], lookahead = barmerge.lookahead_on)
+
+float average = ta.ema(close, 3)
+bool cross = ta.crossover(close, average)
+
+// varip keeps its value between the calculations of one live candle
+varip int runs = 0
+varip int closings = 0
+varip bool everCrossed = false
+varip bool everGreen = false
+if barstate.isnew
+    runs := 0
+    closings := 0
+    everCrossed := false
+    everGreen := false
+runs += 1
+if barstate.isconfirmed
+    closings += 1
+if cross
+    everCrossed := true
+if close > open
+    everGreen := true
+
+int age = math.round((timenow - time_close) / 1000)
+yes(bool x) => x ? "yes" : "no"
+
+if barstate.isconfirmed and last_bar_index - bar_index < 250
+    string s = (barstate.isrealtime ? "LIVE " : "HIST ") + str.format_time(time, "yyyy-MM-dd HH:mm:ss", "UTC")
+    s += " | o h l c v " + str.tostring(open) + " " + str.tostring(high) + " " + str.tostring(low) + " " + str.tostring(close) + " " + str.tostring(volume)
+    s += " | bar_index " + str.tostring(bar_index)
+    s += " | forming " + str.tostring(forming)
+    s += " | closed " + str.tostring(closed)
+    s += " | cross at the close " + yes(cross)
+    s += " | ever crossed " + yes(everCrossed)
+    s += " | ever green " + yes(everGreen)
+    s += " | calculations " + str.tostring(runs)
+    s += " | at the close " + str.tostring(closings)
+    s += " | seconds since the close " + str.tostring(age)
+    log.info(s)
+
+plot(forming, "Forming", color.orange)
+plot(closed, "Closed", color.blue)
