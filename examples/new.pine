@@ -1,0 +1,11 @@
+//@version=6
+indicator("Two averages", overlay = true)
+bool  showSlow = input.bool(true, "Show the slow average")
+int   fastLength = input.int(9, "Fast length")
+color fastColor = input.color(#2962FF, "Fast color")
+int   slowLength = input.int(21, "Slow length")
+
+float fast = ta.ema(close, fastLength)
+float slow = ta.ema(close, slowLength)
+plot(fast, "Fast", fastColor)
+plot(showSlow ? slow : na, "Slow", #FF6D00)

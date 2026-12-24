@@ -1,0 +1,18 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 880 292' width='880' height='292' font-family='-apple-system,Segoe UI,Helvetica,Arial,PingFang SC,Microsoft YaHei,sans-serif' role='img' aria-label='Style settings before and after an update'>
+<rect x='1' y='1' width='878' height='290' rx='14' fill='#F6F8FA' stroke='#D0D7DE'/>
+<g fill='#FFFFFF' stroke='#D0D7DE'><rect x='24' y='24' width='292' height='244' rx='10'/><rect x='564' y='24' width='292' height='244' rx='10'/></g>
+<g font-size='17' font-weight='600' fill='#1F2328'><text x='46' y='60'>What the user chose</text><text x='586' y='60'>After the update</text></g>
+<g font-size='14' fill='#59636E'><text x='46' y='83'>Settings, Style tab</text><text x='586' y='83'>Settings, Style tab</text></g>
+<g fill='#1F2328'><rect x='46' y='112' width='20' height='20' rx='4'/><rect x='46' y='214' width='20' height='20' rx='4'/><rect x='586' y='112' width='20' height='20' rx='4'/><rect x='586' y='163' width='20' height='20' rx='4'/><rect x='586' y='214' width='20' height='20' rx='4'/></g>
+<rect x='47' y='164' width='18' height='18' rx='4' fill='#FFFFFF' stroke='#8C959F' stroke-width='1.5'/>
+<g fill='none' stroke='#FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M51 122l4 4 7-8'/><path d='M51 224l4 4 7-8'/><path d='M591 122l4 4 7-8'/><path d='M591 173l4 4 7-8'/><path d='M591 224l4 4 7-8'/></g>
+<g font-size='16' fill='#1F2328'><text x='78' y='128'>Fast</text><text x='78' y='179' fill='#8C959F'>Slow</text><text x='78' y='230'>Signal</text><text x='618' y='128'>Fast</text><text x='618' y='179'>Slow</text><text x='618' y='230'>Signal</text></g>
+<g stroke-linecap='round'><path d='M176 122h112' stroke='#00ACC1' stroke-width='8'/><path d='M176 224h112' stroke='#E3A008' stroke-width='8'/><path d='M716 122h112' stroke='#2962FF' stroke-width='2.5'/><path d='M716 173h112' stroke='#FF6D00' stroke-width='2.5'/><path d='M716 224h112' stroke='#089981' stroke-width='2.5'/></g>
+<text x='176' y='179' font-size='14' fill='#8C959F'>hidden</text>
+<text x='440' y='76' font-size='15' font-weight='600' fill='#1F2328' text-anchor='middle'>Your update</text>
+<rect x='336' y='92' width='208' height='34' rx='6' fill='#DAFBE1'/>
+<g font-family='ui-monospace,SFMono-Regular,Consolas,Menlo,monospace' font-size='15'><text x='350' y='114' fill='#116329'>+ // one comment</text><text x='350' y='153' fill='#1F2328'>  x := ta.rsi(c, 5)</text></g>
+<path d='M391 161q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0' fill='none' stroke='#E8710A' stroke-width='2'/>
+<text x='440' y='188' font-size='14' fill='#59636E' text-anchor='middle'>compiler warning moves down</text>
+<path d='M340 224h188' stroke='#1F2328' stroke-width='2.5' stroke-linecap='round'/><path d='M519 214l11 10-11 10' fill='none' stroke='#1F2328' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/>
+</svg>
