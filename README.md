@@ -2,15 +2,15 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-You add one line to a published indicator. A user installs the update, and the colors they picked, the line widths they set and the plots they hid are back to default.
+**An indicator you use was updated, your colors and line widths are back to default, and the lines you hid are showing again? It isn’t your mistake.** One changed line in the new code can do that.
 
-Here is which changes do that and which don't, from about 150 updates of small test scripts on TradingView on December 22 and 23, 2026. A Python file checks your own update against the results.
+**For script authors:** here is which changes do that and which don't, from about 150 updates of small test scripts on TradingView on December 22 and 23, 2026. A Python file checks your own update against the results.
 
 Also here: [which lines cause the “can get repainted” caution](#5-which-lines-cause-the-can-get-repainted-caution) and [which values change after a reload](#6-live-and-after-a-reload-which-values-change).
 
-<img src='images/reset.svg' width='880' alt='A user chose colors, widths and a hidden plot. One comment line above a compiler warning puts all of them back to default.'>
+<img src='images/reset.svg' width='880' alt='A user chose colors, widths and a hidden plot. One new color in a table cell puts all of them back to default.'>
 
-TradingView's blog says “Update on chart” works by [“retaining values in the script's ‘Settings’ tabs”](https://www.tradingview.com/blog/en/pine-script-editor-updates-38650). The Inputs tab comes close: an input goes back to its default when you change its title, group, type or default. The Style tab is all or nothing. **One change marked “Reset” puts every choice in Style back to default, also for plots you didn't touch, and the Visibility tab with it.**
+TradingView's blog says “Update on chart” works by [“retaining values in the script's ‘Settings’ tabs”](https://www.tradingview.com/blog/en/pine-script-editor-updates-38650). The Inputs tab is safer: an input goes back to its default when you change its title, group, type or default, and the other inputs stay as they are. The Style tab is all or nothing. **One change marked “Reset” puts every choice in Style back to default, also for plots you didn't touch, and the Visibility tab with it.**
 
 | You change | Style and Visibility |
 |---|---|
